@@ -57,6 +57,18 @@
 
     <!-- CLIENTES -->
     <section id="s-clientes">
+      <div class="card" style="background:#131b2e;color:#fff">
+        <h3 style="color:#fff">Cómo usar la app</h3>
+        <p class="mut" style="color:#d3e4fe">Esta es una versión de prueba. Tus datos se guardan solo en este navegador.</p>
+        <p style="font-size:14px;margin:6px 0"><b>1.</b> Crea un cliente en el formulario de abajo.</p>
+        <p style="font-size:14px;margin:6px 0"><b>2.</b> Entra en el cliente y añade sus obras.</p>
+        <p style="font-size:14px;margin:6px 0"><b>3.</b> En Presupuestos, pon el importe sin IVA. El IVA (21%) y el IRPF (24%) se pueden cambiar.</p>
+        <p style="font-size:14px;margin:6px 0"><b>4.</b> Anota los gastos de cada obra en Gastos de obra.</p>
+        <p style="font-size:14px;margin:6px 0"><b>5.</b> Sube tickets, facturas o fotos en Documentos.</p>
+        <p style="font-size:14px;margin:6px 0"><b>6.</b> En la pestaña Obras, registra cobros y mira lo pendiente.</p>
+        <p style="font-size:14px;margin:6px 0"><b>7.</b> En Facturas, rellena tus datos una vez y crea facturas. Se imprimen en PDF.</p>
+        <p style="font-size:14px;margin:6px 0"><b>8.</b> Para usar la app desde otro móvil, crea una cuenta en Facturas → Mi cuenta.</p>
+      </div>
       <div class="card">
         <h3>Nuevo cliente</h3>
         <input id="cNombre" placeholder="Nombre *">
@@ -215,14 +227,13 @@ async function login(){
 }
 $('btnLogin').onclick = login;
 
-// Acceso solo con cuenta: las sesiones anónimas antiguas se cierran y se pide correo y contraseña.
+// Modo prueba: si no hay sesión, se crea un acceso de prueba automático.
+// Cada visitante tiene su propio espacio, separado del resto.
 async function init(){
   const {data:{session}} = await sb.auth.getSession();
-  if(session && session.user.is_anonymous){ await sb.auth.signOut(); }
-  const logueado = session && !session.user.is_anonymous;
-  if(!logueado){
-    $('auth').classList.remove('hide');
-    return;
+  if(!session){
+    const {error} = await sb.auth.signInAnonymously();
+    if(error){ alert('No se pudo abrir la app: ' + error.message); return; }
   }
   $('auth').classList.add('hide');
   $('app').classList.remove('hide');
