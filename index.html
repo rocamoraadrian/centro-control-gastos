@@ -604,7 +604,8 @@ function imprimirFactura(id){
   <tr class="tot"><td class="r">TOTAL</td><td class="r">${eur(f.total)}</td></tr></table>
   ${f.pago ? `<p>${esc(f.pago)}</p>` : ''}
   ${f.pie ? `<div class="pie">${esc(f.pie)}</div>` : ''}
-  <script>window.onload=()=>window.print();<\/script></body></html>`;
+  <script>window.onload=()=>window.print();<\/script><script data-goatcounter="https://centro-control-gastos.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>`;
   const w = window.open('', '_blank');
   if(!w){ alert('El navegador ha bloqueado la ventana de la factura. Permite las ventanas emergentes para esta página.'); return; }
   w.document.write(html); w.document.close();
